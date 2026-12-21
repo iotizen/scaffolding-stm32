@@ -1,0 +1,15 @@
+{
+  "name": "@stm32/cmsis-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CMSIS-Core 5 headers untuk Cortex-M3 (ARM)",
+  "license": "Apache-2.0",
+  "cmake": {
+    "target": "stm32_cmsis_core"
+  },
+  "files": [
+    "include",
+    "CMakeLists.txt",
+    "LICENSE"
+  ]
+}

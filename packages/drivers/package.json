@@ -1,0 +1,18 @@
+{
+  "name": "@stm32/drivers",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Driver C bersama untuk STM32F1: GPIO, RCC, delay",
+  "license": "ISC",
+  "cmake": {
+    "target": "stm32_drivers"
+  },
+  "dependencies": {
+    "@stm32/device-stm32f1": "workspace:*"
+  },
+  "files": [
+    "include",
+    "src",
+    "CMakeLists.txt"
+  ]
+}

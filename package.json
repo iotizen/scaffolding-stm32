@@ -1,0 +1,31 @@
+{
+  "name": "stm32",
+  "version": "1.0.0",
+  "description": "pnpm monorepo untuk firmware STM32: library bersama di packages/, aplikasi di apps/",
+  "private": true,
+  "scripts": {
+    "postinstall": "node scripts/sync-cmake-deps.mjs",
+    "build": "pnpm -r --filter \"./apps/*\" build",
+    "clean": "pnpm -r --filter \"./apps/*\" clean",
+    "size": "pnpm -r --filter \"./apps/*\" size",
+    "build:blink": "pnpm --filter @stm32-app/blink build",
+    "flash:blink": "pnpm --filter @stm32-app/blink flash",
+    "create:app": "node scripts/create-app.mjs"
+  },
+  "keywords": [
+    "stm32",
+    "embedded",
+    "c",
+    "monorepo"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11.8.0",
+      "onFail": "download"
+    }
+  },
+  "type": "module"
+}

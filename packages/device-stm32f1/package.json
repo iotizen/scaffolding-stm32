@@ -1,0 +1,21 @@
+{
+  "name": "@stm32/device-stm32f1",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CMSIS Device Pack STM32F1: device header, startup, system init, linker script",
+  "license": "BSD-3-Clause",
+  "cmake": {
+    "target": "stm32f1_device"
+  },
+  "dependencies": {
+    "@stm32/cmsis-core": "workspace:*"
+  },
+  "files": [
+    "include",
+    "src",
+    "startup",
+    "ld",
+    "CMakeLists.txt",
+    "LICENSE.md"
+  ]
+}

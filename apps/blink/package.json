@@ -1,0 +1,17 @@
+{
+  "name": "@stm32-app/blink",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Contoh aplikasi blink LED untuk STM32F103C8T6 (Blue Pill)",
+  "scripts": {
+    "build": "node ../../scripts/sync-cmake-deps.mjs && cmake --preset default && cmake --build --preset default",
+    "clean": "cmake --build --preset default --target clean",
+    "size": "arm-none-eabi-size build/blink.elf",
+    "flash": "openocd -f interface/stlink.cfg -f target/stm32f1x.cfg -c \"program build/blink.bin 0x08000000 verify reset exit\""
+  },
+  "dependencies": {
+    "@stm32/cmsis-core": "workspace:*",
+    "@stm32/device-stm32f1": "workspace:*",
+    "@stm32/drivers": "workspace:*"
+  }
+}
