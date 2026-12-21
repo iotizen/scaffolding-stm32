@@ -76,9 +76,12 @@ fs.writeFileSync(path.join(appDir, 'CMakeLists.txt'), cmakeLists);
 const mainC = `// ${name} - STM32F103C8T6 (Blue Pill)
 #include "delay.h"
 #include "gpio.h"
+#include "rcc.h"
 
 int main(void)
 {
+  /* 72 MHz dari HSE 8 MHz x PLL 9 - harus sebelum delay_init() */
+  rcc_configure_system_clock(RCC_SYSCLK_PLL_72MHZ);
   delay_init();
 
   /* LED onboard PC13, aktif-low */

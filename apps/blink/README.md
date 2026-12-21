@@ -9,7 +9,10 @@ untuk sekarang, siap dipakai saat aplikasi bertambah).
 - Board: STM32F103C8T6 "Blue Pill"
 - LED onboard: **PC13**, aktif-low (LOW = nyala)
 - Kecepatan pin sengaja `2 MHz` karena keterbatasan PC13 pada F1
-- Clock default: HSI 8 MHz (dari `SystemInit`), belum PLL 72 MHz
+- Clock: **72 MHz** (HSE 8 MHz x PLL 9) via `rcc_configure_system_clock()`.
+  APB1 dibagi 2 (36 MHz), flash 2 wait states + prefetch.
+  `SystemInit()` dari ST hanya mengatur vector table, jadi PLL dikonfigurasi
+  driver `@stm32/drivers` sebelum `delay_init()`.
 
 ## Build & flash
 Dari root monorepo:
