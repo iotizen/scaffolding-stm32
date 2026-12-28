@@ -16,7 +16,9 @@ stm32/
 ├─ packages/                  # LIBRARY BERSAMA (fokus utama root)
 │  ├─ cmsis-core/             # @stm32/cmsis-core — CMSIS-Core 5 Cortex-M3
 │  ├─ device-stm32f1/         # @stm32/device-stm32f1 — device header, startup, linker
-│  └─ drivers/                # @stm32/drivers — GPIO, RCC, delay
+│  ├─ drivers/                # @stm32/drivers — GPIO, RCC, delay, USART, SPI, ...
+│  ├─ serial-log/             # @stm32/serial-log — logging serial berlevel + format ringan
+│  └─ mfrc522/                # @stm32/mfrc522 — vendor miguelbalboa/rfid + shim Arduino minimal
 └─ apps/                      # APLIKASI (hanya kode proyek)
    └─ blink/                  # @stm32-app/blink — blink LED PC13 (Blue Pill)
       ├─ src/main.c           # source aplikasi
@@ -53,7 +55,7 @@ CMake app hanya `include()` file tersebut — tidak pernah menulis path
 
 - Node.js 22+, pnpm 11+
 - CMake 3.20+ & Ninja
-- **GNU Arm Embedded Toolchain** (`arm-none-eabi-gcc`, objcopy, size)
+- **GNU Arm Embedded Toolchain** (`arm-none-eabi-gcc`, `g++`, objcopy, size)
   - Windows: `winget install Arm.GnuArmEmbeddedToolchain`
 - OpenOCD (untuk `pnpm flash`)
 
@@ -113,10 +115,30 @@ Untuk menambah/mengurangi library pada app, edit `dependencies` di
    dan `CMakeLists.txt` berisi INTERFACE target dengan nama tersebut.
 2. Tambahkan library ke `dependencies` app yang memakainya, lalu `pnpm install`.
 
+## Logging serial (`@stm32/serial-log`)
+
+Untuk memakai logging di app, tambahkan `"@stm32/serial-log": "workspace:*"`
+ke `dependencies` di `package.json` app lalu `pnpm install`. Inisialisasi
+sekaligus mengonfigurasi pin RX/TX yang dipakai:
+
+```c
+#include "serial_log.h"
+
+serial_log_init(115200, SERIAL_LOG_PIN_A10, SERIAL_LOG_PIN_A9); /* RX, TX */
+LOG_I("Suhu: %d C, UID: %08lX", suhu, uid);
+LOG_E("Modul tidak merespons");
+```
+
+Default output ke USART1 (PA9/PA10) dengan level `INFO`; level compile-time
+bisa diubah lewat `target_compile_definitions(<app> PRIVATE SERIAL_LOG_LEVEL=4)`,
+dan sink bisa diganti lewat `serial_log_set_writer()`. Detail lengkap ada di
+`packages/serial-log/README.md`.
+
 ## Lisensi source pihak ketiga
 
 - CMSIS-Core: Apache-2.0 — lihat `packages/cmsis-core/LICENSE`
 - ST CMSIS Device Pack F1: BSD-3-Clause — lihat `packages/device-stm32f1/LICENSE.md`
+- MFRC522 (miguelbalboa/rfid 1.4.12): Unlicense — lihat `packages/mfrc522/LICENSE`
 
 File vendor diambil dari `ARM-software/CMSIS_5` tag `5.9.0` dan
 `STMicroelectronics/cmsis_device_f1` (commit `c8e9a4a`), disertakan apa adanya

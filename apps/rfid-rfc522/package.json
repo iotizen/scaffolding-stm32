@@ -1,0 +1,18 @@
+{
+  "name": "@stm32-app/rfid-rfc522",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Aplikasi STM32F103C8T6: rfid-rfc522",
+  "scripts": {
+    "build": "node ../../scripts/sync-cmake-deps.mjs && cmake --preset default && cmake --build --preset default",
+    "clean": "cmake --build --preset default --target clean",
+    "size": "arm-none-eabi-size build/rfid-rfc522.elf",
+    "flash": "openocd -f interface/stlink.cfg -c \"set CPUTAPID 0x2ba01477\" -f target/stm32f1x.cfg -c \"program build/rfid-rfc522.bin 0x08000000 verify reset exit\""
+  },
+  "dependencies": {
+    "@stm32/cmsis-core": "workspace:*",
+    "@stm32/device-stm32f1": "workspace:*",
+    "@stm32/drivers": "workspace:*",
+    "@stm32/serial-log": "workspace:*"
+  }
+}

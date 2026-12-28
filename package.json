@@ -10,6 +10,12 @@
     "size": "pnpm -r --filter \"./apps/*\" size",
     "build:blink": "pnpm --filter @stm32-app/blink build",
     "flash:blink": "pnpm --filter @stm32-app/blink flash",
+    "build:rfid": "pnpm --filter @stm32-app/rfid-rfc522 build",
+    "flash:rfid": "pnpm --filter @stm32-app/rfid-rfc522 flash",
+    "build:rfid-reader": "pnpm --filter @stm32-app/rfid-reader build",
+    "flash:rfid-reader": "pnpm --filter @stm32-app/rfid-reader flash",
+    "build:rfid-reader-lib": "pnpm --filter @stm32-app/rfid-reader-lib build",
+    "flash:rfid-reader-lib": "pnpm --filter @stm32-app/rfid-reader-lib flash",
     "create:app": "node scripts/create-app.mjs"
   },
   "keywords": [

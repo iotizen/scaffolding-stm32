@@ -1,0 +1,21 @@
+{
+  "name": "@stm32/mfrc522",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Vendor miguelbalboa/rfid (MFRC522, Unlicense) + shim Arduino minimal untuk STM32F1 CMSIS",
+  "license": "Unlicense",
+  "cmake": {
+    "target": "stm32_mfrc522"
+  },
+  "dependencies": {
+    "@stm32/drivers": "workspace:*"
+  },
+  "files": [
+    "include",
+    "src",
+    "third_party",
+    "CMakeLists.txt",
+    "README.md",
+    "LICENSE"
+  ]
+}

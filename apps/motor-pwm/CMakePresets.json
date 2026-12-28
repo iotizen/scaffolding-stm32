@@ -1,0 +1,20 @@
+{
+  "$schema": "../../cmake/schemas/CMakePresets.schema.json",
+  "version": 9,
+  "include": [
+    "../../CMakePresets.json"
+  ],
+  "configurePresets": [
+    {
+      "name": "default",
+      "displayName": "STM32F103C8T6 (Blue Pill) - motor-pwm",
+      "inherits": "stm32-base"
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "default",
+      "configurePreset": "default"
+    }
+  ]
+}

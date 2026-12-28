@@ -22,3 +22,19 @@ void delay_ms(uint32_t ms)
     /* busy wait */
   }
 }
+
+void delay_us(uint32_t us)
+{
+  /* ~14 iterasi volatile per mikrodetik pada 72 MHz (-O0):
+   * load/compare/increment/store/branch ≈ 5 siklus → 14*5/72 ≈ 1 us. */
+  while (us > 0U) {
+    for (volatile uint32_t i = 0; i < 14U; i++) {
+    }
+    us--;
+  }
+}
+
+uint32_t delay_millis(void)
+{
+  return s_tick_ms;
+}

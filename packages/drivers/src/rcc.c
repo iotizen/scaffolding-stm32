@@ -28,6 +28,46 @@ void rcc_enable_gpio_clock(gpio_port_t port)
   }
 }
 
+void rcc_enable_spi1_clock(void)
+{
+  RCC->APB2ENR |= RCC_APB2ENR_SPI1EN;
+}
+
+void rcc_enable_usart1_clock(void)
+{
+  RCC->APB2ENR |= RCC_APB2ENR_USART1EN;
+}
+
+void rcc_enable_usart2_clock(void)
+{
+  RCC->APB1ENR |= RCC_APB1ENR_USART2EN;
+}
+
+void rcc_enable_usart3_clock(void)
+{
+  RCC->APB1ENR |= RCC_APB1ENR_USART3EN;
+}
+
+void rcc_enable_afio_clock(void)
+{
+  RCC->APB2ENR |= RCC_APB2ENR_AFIOEN;
+}
+
+void rcc_enable_tim2_clock(void)
+{
+  RCC->APB1ENR |= RCC_APB1ENR_TIM2EN;
+}
+
+void rcc_enable_tim3_clock(void)
+{
+  RCC->APB1ENR |= RCC_APB1ENR_TIM3EN;
+}
+
+void rcc_enable_tim4_clock(void)
+{
+  RCC->APB1ENR |= RCC_APB1ENR_TIM4EN;
+}
+
 static int wait_flag(volatile uint32_t *reg, uint32_t mask)
 {
   uint32_t timeout = RCC_TIMEOUT;
