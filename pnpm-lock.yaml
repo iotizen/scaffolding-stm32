@@ -239,6 +239,33 @@ importers:
         specifier: workspace:*
         version: link:../../packages/serial-log
 
+  apps/ph-sensor:
+    dependencies:
+      '@stm32/cmsis-core':
+        specifier: workspace:*
+        version: link:../../packages/cmsis-core
+      '@stm32/device-stm32f1':
+        specifier: workspace:*
+        version: link:../../packages/device-stm32f1
+      '@stm32/drivers':
+        specifier: workspace:*
+        version: link:../../packages/drivers
+
+  apps/pulsein:
+    dependencies:
+      '@stm32/cmsis-core':
+        specifier: workspace:*
+        version: link:../../packages/cmsis-core
+      '@stm32/device-stm32f1':
+        specifier: workspace:*
+        version: link:../../packages/device-stm32f1
+      '@stm32/drivers':
+        specifier: workspace:*
+        version: link:../../packages/drivers
+      '@stm32/serial-log':
+        specifier: workspace:*
+        version: link:../../packages/serial-log
+
   apps/rfid-reader:
     dependencies:
       '@stm32/cmsis-core':

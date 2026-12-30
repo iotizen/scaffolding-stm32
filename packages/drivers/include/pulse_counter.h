@@ -17,12 +17,17 @@
  * catatan 3: 5 V pada pin FT hanya dengan pull-up/pull-down internal mati).
  *
  * Laju dihitung dari selisih TIM3->CNT setiap jendela >= 1000 ms memakai
- * delay_millis(); overflow 16-bit dihitung dari flag UIF lewat polling. */
+ * delay_millis(); overflow 16-bit dihitung dari flag UIF lewat polling.
+ * IC1F = 1111 (8 sampel @ fCK_INT/32, ~3,6 us pada TIM3 72 MHz) menyaring
+ * bounce/glitch dari sensor open-collector/NPN sebelum masuk clock counter. */
 void pulse_counter_init(void);
 
 /* Polling flag overflow TIM3; panggil berkala dari loop utama (mis. tiap 10 ms)
  * agar tidak ada overflow yang terlewat saat laju pulse tinggi. */
 void pulse_counter_poll(void);
+
+/* Total tepi naik yang terhitung sejak init (32-bit, termasuk overflow TIM3). */
+uint32_t pulse_counter_get_total(void);
 
 /* Jumlah pulse per detik (Hz) dari jendela 1 detik terakhir; 0 sebelum
  * jendela pertama selesai. */
