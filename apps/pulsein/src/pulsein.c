@@ -54,7 +54,7 @@ int main(void)
   rcc_configure_system_clock(RCC_SYSCLK_PLL_72MHZ);
   delay_init();
 
-  serial_log_init(115200U, SERIAL_LOG_PIN_A10, SERIAL_LOG_PIN_A9); /* RX, TX */
+  serial_log_init(115200U, SERIAL_LOG_PIN_A3, SERIAL_LOG_PIN_A2); /* RX, TX */
 
   /* LED onboard PC13, aktif-low; awal mati */
   gpio_clock_enable(GPIO_C);

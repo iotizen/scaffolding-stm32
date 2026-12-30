@@ -41,11 +41,8 @@ void pulse_counter_init(void)
   TIM3->CNT = 0;
 
   /* CC1S = 01: TI1 (PB4) menjadi sumber IC1.
-   * IC1F = 1111: 8 sampel berturut-turut pada fCK_INT/32 (TIM3 = 72 MHz ->
-   * 2,25 MHz, ~3,6 us) menolak bounce/glitch dari sensor open-collector/NPN.
    * CC1P = 0: rising edge; CC1E = 1: aktifkan jalur input TI1FP1. */
-  TIM3->CCMR1 = (TIM3->CCMR1 & ~(TIM_CCMR1_CC1S | TIM_CCMR1_IC1F)) |
-                TIM_CCMR1_CC1S_0 | TIM_CCMR1_IC1F;
+  TIM3->CCMR1 = (TIM3->CCMR1 & ~TIM_CCMR1_CC1S) | TIM_CCMR1_CC1S_0;
   TIM3->CCER &= ~(TIM_CCER_CC1P | TIM_CCER_CC1E);
   TIM3->CCER |= TIM_CCER_CC1E;
 

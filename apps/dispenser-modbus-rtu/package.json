@@ -1,0 +1,18 @@
+{
+  "name": "@stm32-app/dispenser-modbus-rtu",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Aplikasi STM32F103C8T6: dispenser-modbus-rtu",
+  "scripts": {
+    "build": "cmake -S . -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=../../cmake/toolchain/arm-none-eabi.cmake && cmake --build build",
+    "clean": "cmake --build build --target clean",
+    "size": "arm-none-eabi-size build/dispenser_modbus_rtu.elf",
+    "flash": "openocd -f interface/stlink.cfg -f target/stm32f1x.cfg -c \"program build/dispenser_modbus_rtu.bin 0x08000000 verify reset exit\""
+  },
+  "dependencies": {
+    "@stm32/cmsis-core": "workspace:*",
+    "@stm32/device-stm32f1": "workspace:*",
+    "@stm32/drivers": "workspace:*",
+    "@stm32/serial-log": "workspace:*"
+  }
+}
